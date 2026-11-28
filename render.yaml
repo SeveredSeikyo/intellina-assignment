@@ -1,0 +1,25 @@
+services:
+  - type: web
+    name: gapfinder-ai
+    runtime: docker
+    plan: starter
+    healthCheckPath: /api/health
+    disk:
+      name: gapfinder-storage
+      mountPath: /app/storage
+      sizeGB: 1
+    envVars:
+      - key: GEMINI_API_KEY
+        sync: false
+      - key: GEMINI_MODEL
+        value: gemini-3.1-flash-lite
+      - key: GEMINI_EMBED_MODEL
+        value: gemini-embedding-001
+      - key: SECRET_KEY
+        generateValue: true
+      - key: DATABASE_URL
+        value: sqlite:///./storage/study_app.db
+      - key: CHROMA_PATH
+        value: ./storage/chroma_db
+      - key: UPLOAD_DIR
+        value: ./storage/uploads
